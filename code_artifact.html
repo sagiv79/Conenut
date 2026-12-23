@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת כוננות רווחה - אור יהודה</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'Rubik', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        slatebrand: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', 'Rubik', sans-serif;
+            background-color: #f4f7f9;
+            color: #1e293b;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Hide scrollbar on filter strips for mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Flowchart connectors */
+        .flow-connector {
+            width: 2px;
+            height: 28px;
+            background-color: #94a3b8;
+            margin: 0 auto;
+            position: relative;
+        }
+        .flow-connector::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slatebrand-900 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-primary-600 p-2 rounded-xl shadow-inner">
+                        <i data-lucide="shield-plus" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-tight">מערכת כוננות רווחה</h1>
+                        <p class="text-xs text-primary-100 font-medium">עיריית אור יהודה • אגף שירותים חברתיים</p>
+                    </div>
+                </div>
+
+                <!-- Emergency Quick Info (Desktop) -->
+                <div class="hidden md:flex items-center gap-3 bg-slatebrand-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                    <span class="flex items-center gap-1.5 text-xs text-slate-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        מוקד 106 פעיל
+                    </span>
+                    <span class="text-slate-600">|</span>
+                    <a href="tel:100" class="text-xs font-bold text-rose-300 hover:text-rose-200 transition">משטרה 100</a>
+                    <span class="text-slate-600">|</span>
+                    <a href="tel:101" class="text-xs font-bold text-amber-300 hover:text-amber-200 transition">מד"א 101</a>
+                    <span class="text-slate-600">|</span>
+                    <a href="tel:118" class="text-xs font-bold text-primary-100 hover:text-white transition">רווחה 118</a>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex space-x-1 space-x-reverse overflow-x-auto no-scrollbar pb-0" id="mainNav">
+                <button data-tab="dashboard" class="nav-btn active flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-primary-500 text-white whitespace-nowrap transition">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                    לוח בקרה ולו"ז
+                </button>
+                <button data-tab="directory" class="nav-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white hover:border-slate-500 whitespace-nowrap transition">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    כוננים וטלפונים
+                </button>
+                <button data-tab="incidents" class="nav-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white hover:border-slate-500 whitespace-nowrap transition">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    דיווח, מעקב וחפיפה
+                </button>
+                <button data-tab="flowcharts" class="nav-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white hover:border-slate-500 whitespace-nowrap transition">
+                    <i data-lucide="git-branch" class="w-4 h-4"></i>
+                    תרשימי זרימה ונהלים
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================= -->
+        <!-- TAB 1: DASHBOARD & SCHEDULE               -->
+        <!-- ========================================= -->
+        <section id="tab-dashboard" class="tab-content fade-in space-y-6">
+            <!-- Active On-Call Banner -->
+            <div class="bg-gradient-to-l from-primary-800 via-primary-700 to-slatebrand-800 rounded-2xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -left-10 -bottom-10 opacity-10 pointer-events-none">
+                    <i data-lucide="phone-call" class="w-48 h-48"></i>
+                </div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mb-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            כוננות פעילה כרגע • יום שלישי, 22 בדצמבר 2026
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-1">משמרת כוננות רווחה - אור יהודה</h2>
+                        <p class="text-primary-100 text-sm">חיוג מהיר למובילי המשמרת הפעילים היום וצפייה בסידור השבועי</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="todayQuickDial">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="dashboardStats">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Schedule Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-slatebrand-900 flex items-center gap-2">
+                            <i data-lucide="calendar-clock" class="w-5 h-5 text-primary-600"></i>
+                            לו"ז כוננות שבועי לפי תפקידים
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">השיבוצים נשמרים אוטומטית בדפדפן וניתנים לעדכון בכל עת</p>
+                    </div>
+                    <button onclick="openShiftModal()" class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        שבץ / עדכן משמרת
+                    </button>
+                </div>
+
+                <!-- Responsive Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[820px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-xs font-bold uppercase border-b border-slate-200">
+                                <th class="py-3.5 px-4 w-36">יום ותאריך</th>
+                                <th class="py-3.5 px-3">חוק (סדרי דין וחוסים)</th>
+                                <th class="py-3.5 px-3">עו"ס קשישים</th>
+                                <th class="py-3.5 px-3">עו"ס חוק נוער</th>
+                                <th class="py-3.5 px-3">עו"ס משפחה</th>
+                                <th class="py-3.5 px-3">עו"ס מוגבלויות</th>
+                                <th class="py-3.5 px-3">עו"ס שיקום</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 2: DIRECTORY                          -->
+        <!-- ========================================= -->
+        <section id="tab-directory" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-slatebrand-900">ספר טלפונים ורשימת כוננים</h2>
+                        <p class="text-xs text-slate-500">חיוג מהיר (tel:) או הודעת WhatsApp ישירה לכוננים לפי תחום התמחות</p>
+                    </div>
+                    <button onclick="openWorkerModal()" class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        הוסף כונן חדש
+                    </button>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="workerSearch" placeholder="חיפוש לפי שם, תחום, טלפון או איש גיבוי..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-sm outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="roleFilterPills">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Workers Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="workersGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 3: INCIDENT REPORTING & HANDOVER      -->
+        <!-- ========================================= -->
+        <section id="tab-incidents" class="tab-content hidden fade-in space-y-6">
+            <!-- Confidentiality Warning Banner -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                <i data-lucide="lock" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <div class="text-xs sm:text-sm text-amber-900">
+                    <strong class="font-bold block mb-0.5">הנחיית סודיות ואבטחת מידע:</strong>
+                    מערכת זו הינה כלי עזר לתיעוד ראשוני וחפיפה. בהדגמה/שימוש מקומי, <strong>אין להזין מספרי ת.ז. מלאים, שמות מלאים או פרטים רפואיים מזהים רגישים</strong>. השתמשו בראשי תיבות או במספר פנייה ממוקד 106. העבירו תיעוד רשמי למערכת העירונית המאובטחת בלבד.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Form Column -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-28">
+                        <h2 class="text-lg font-bold text-slatebrand-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="file-plus-2" class="w-5 h-5 text-primary-600"></i>
+                            רישום פנייה / אירוע כוננות חדש
+                        </h2>
+                        <form id="incidentForm" class="space-y-3.5">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">מזהה פנייה / ראשי תיבות *</label>
+                                    <input type="text" id="incCaseId" required placeholder='למשל: א.ב. / מוקד #402' class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">מקור הפנייה *</label>
+                                    <select id="incSource" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none bg-white">
+                                        <option value="מוקד 106">מוקד 106</option>
+                                        <option value="משטרה">משטרה</option>
+                                        <option value='בי"ח / מד"א'>בי"ח / מד"א</option>
+                                        <option value="שכן / משפחה">שכן / משפחה</option>
+                                        <option value="גורם חינוך / אחר">גורם חינוך / אחר</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">תחום / תפקיד *</label>
+                                    <select id="incDomain" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none bg-white">
+                                        <!-- Populated dynamically -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">רמת דחיפות *</label>
+                                    <select id="incUrgency" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none bg-white">
+                                        <option value="דחוף מיידי">🔴 דחוף מיידי</option>
+                                        <option value="דחוף">🟠 דחוף</option>
+                                        <option value="רגיל">🔵 רגיל</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">תיאור האירוע (תמציתי וללא מידע מזהה) *</label>
+                                <textarea id="incDesc" rows="2" required placeholder="מהות הפנייה, גורמי סיכון, מיקום כללי..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">פעולות שננקטו במשמרת *</label>
+                                <textarea id="incActions" rows="2" required placeholder="שיחות שבוצעו, הפניה לגורמי חירום, ביקור בית..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">סטטוס</label>
+                                    <select id="incStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none bg-white">
+                                        <option value="בטיפול">בטיפול</option>
+                                        <option value="ממתין לחפיפה">ממתין לחפיפה</option>
+                                        <option value="הועבר לעו&quot;ס מטפל">הועבר לעו"ס מטפל</option>
+                                        <option value="נסגר">נסגר</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">עו"ס הבא בכוננות</label>
+                                    <input type="text" id="incNextWorker" placeholder="שם הכונן/ית" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">עו"ס מטפל ישיר</label>
+                                    <input type="text" id="incDirectWorker" placeholder="שם המטפל/ת" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                שמור דיווח במערכת
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Incidents List Column -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <h3 class="font-bold text-slatebrand-900">יומן פניות וחפיפות</h3>
+                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="incidentStatusFilters">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div id="incidentsList" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 4: FLOWCHARTS & ACTION CHAINS         -->
+        <!-- ========================================= -->
+        <section id="tab-flowcharts" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slatebrand-900 mb-1">תרשימי זרימה ושרשרת פעולות לפי תחום</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">מדריך מהיר לכוננים – מכיוון שלא כל עו"ס מתמחה בכל תחום, בחרו את התחום הרלוונטי לקבלת שלבי הפעולה הנדרשים.</p>
+
+                <!-- Domain Selector Tabs -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="flowchartTabs">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Flowchart Render Container -->
+            <div id="flowchartContainer" class="max-w-3xl mx-auto space-y-0 pb-10">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>© 2026 מערכת כוננות רווחה - אור יהודה | גרסת דמו לשימוש פנימי</p>
+            <p class="flex items-center gap-1">
+                <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                כל השינויים נשמרים מקומית בדפדפן (localStorage)
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================= -->
+    <!-- MODALS                                    -->
+    <!-- ========================================= -->
+
+    <!-- Handover Summary Modal -->
+    <div id="handoverModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-slatebrand-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-bold flex items-center gap-2">
+                    <i data-lucide="share-2" class="w-5 h-5 text-primary-400"></i>
+                    הפקת הודעת חפיפה
+                </h3>
+                <button onclick="closeModal('handoverModal')" class="text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs text-slate-500">הטקסט הבא מוכן להעתקה ושליחה בוואטסאפ או במייל לעו"ס הבא בכוננות ולעו"ס המטפל הישיר.</p>
+                <textarea id="handoverText" rows="10" readonly class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono leading-relaxed text-slate-800 outline-none"></textarea>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <button onclick="copyHandoverText()" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        העתק לוואטסאפ / מייל
+                    </button>
+                    <button onclick="closeModal('handoverModal')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition">
+                        סגור
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Worker Modal -->
+    <div id="workerModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-slatebrand-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-bold flex items-center gap-2">
+                    <i data-lucide="user-plus" class="w-5 h-5 text-primary-400"></i>
+                    הוספת כונן/ית חדש/ה
+                </h3>
+                <button onclick="closeModal('workerModal')" class="text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="workerForm" class="p-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">שם מלא *</label>
+                    <input type="text" id="wName" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">תפקיד / תחום *</label>
+                    <select id="wRole" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500 bg-white">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">טלפון נייד *</label>
+                        <input type="tel" id="wPhone" required placeholder="050-0000000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">איש גיבוי</label>
+                        <input type="text" id="wBackup" placeholder="שם הגיבוי" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">פירוט התמחות / הערות</label>
+                    <input type="text" id="wExpertise" placeholder='למשל: חוק חוסים, צווי חירום, בתי משפט' class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="submit" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-bold py-2.5 rounded-xl transition">שמור כונן</button>
+                    <button type="button" onclick="closeModal('workerModal')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition">ביטול</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Assign Shift Modal -->
+    <div id="shiftModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-slatebrand-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-bold flex items-center gap-2">
+                    <i data-lucide="calendar-plus" class="w-5 h-5 text-primary-400"></i>
+                    שיבוץ / עדכון משמרת
+                </h3>
+                <button onclick="closeModal('shiftModal')" class="text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="shiftForm" class="p-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">בחר יום *</label>
+                    <select id="sDayIndex" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500 bg-white">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">בחר תפקיד *</label>
+                    <select id="sRoleKey" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500 bg-white">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">שם הכונן/ית *</label>
+                    <input type="text" id="sWorkerName" list="workersDatalist" required placeholder="הקלד או בחר מהרשימה" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-primary-500">
+                    <datalist id="workersDatalist"></datalist>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="submit" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-bold py-2.5 rounded-xl transition">עדכן שיבוץ</button>
+                    <button type="button" onclick="closeModal('shiftModal')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition">ביטול</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slatebrand-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium z-50 hidden items-center gap-2 border border-slate-700">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMsg">הפעולה בוצעה בהצלחה</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. CONSTANTS & SEED DATA
+        // ==========================================
+        const ROLES = [
+            { key: 'law', label: 'חוק סדרי דין וחוסים', shortLabel: 'חוק (סדרי דין/חוסים)', badgeClass: 'bg-teal-100 text-teal-800 border-teal-200' },
+            { key: 'elderly', label: 'קשישים', shortLabel: 'עו"ס קשישים', badgeClass: 'bg-sky-100 text-sky-800 border-sky-200' },
+            { key: 'youth', label: 'חוק נוער', shortLabel: 'עו"ס חוק נוער', badgeClass: 'bg-rose-100 text-rose-800 border-rose-200' },
+            { key: 'family', label: 'משפחה', shortLabel: 'עו"ס משפחה', badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+            { key: 'disabilities', label: 'מוגבלויות', shortLabel: 'עו"ס מוגבלויות', badgeClass: 'bg-purple-100 text-purple-800 border-purple-200' },
+            { key: 'rehab', label: 'שיקום', shortLabel: 'עו"ס שיקום', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200' }
+        ];
+
+        const SEED_WORKERS = [
+            {
+                id: 'w1',
+                name: 'שגיב בן ישר',
+                role: 'חוק סדרי דין וחוסים',
+                phone: '052-4418820',
+                backup: 'דנה לוי',
+                expertise: 'עו"ס לחוק סדרי דין וחוסים | מחלקת קשישים, אפוטרופסות וצווי חירום'
+            },
+            {
+                id: 'w2',
+                name: 'דנה לוי',
+                role: 'קשישים',
+                phone: '054-7731092',
+                backup: 'שגיב בן ישר',
+                expertise: 'סיעוד, הזנחה, ניצול כלכלי ומיצוי זכויות אזרחים ותיקים'
+            },
+            {
+                id: 'w3',
+                name: 'נועה אברהם',
+                role: 'חוק נוער',
+                phone: '050-8824511',
+                backup: 'אורי מזרחי',
+                expertise: 'ילדים בסיכון, חובת דיווח, הוצאת קטינים בצו חירום ומרכזי הגנה'
+            },
+            {
+                id: 'w4',
+                name: 'מיכל כהן',
+                role: 'משפחה',
+                phone: '053-6129940',
+                backup: 'תמר חדד',
+                expertise: 'אלימות במשפחה, הערכת מסוכנות והפנייה למקלטים'
+            },
+            {
+                id: 'w5',
+                name: 'אורי מזרחי',
+                role: 'מוגבלויות',
+                phone: '052-3094455',
+                backup: 'שגיב בן ישר',
+                expertise: 'מש"ה, אוטיזם, פתרונות חירום חוץ-ביתיים והסעות מותאמות'
+            },
+            {
+                id: 'w6',
+                name: 'תמר חדד',
+                role: 'שיקום',
+                phone: '054-5502231',
+                backup: 'מיכל כהן',
+                expertise: 'סל שיקום, בריאות הנפש, ליווי משברי והתערבות בדיור מוגן'
+            }
+        ];
+
+        const SEED_SCHEDULE = [
+            { day: 'ראשון', date: '20/12/2026', isToday: false, law: 'שגיב בן ישר', elderly: 'דנה לוי', youth: 'נועה אברהם', family: 'מיכל כהן', disabilities: 'אורי מזרחי', rehab: 'תמר חדד' },
+            { day: 'שני', date: '21/12/2026', isToday: false, law: 'דנה לוי', elderly: 'שגיב בן ישר', youth: 'נועה אברהם', family: 'תמר חדד', disabilities: 'אורי מזרחי', rehab: 'מיכל כהן' },
+            { day: 'שלישי', date: '22/12/2026', isToday: true, law: 'שגיב בן ישר', elderly: 'דנה לוי', youth: 'נועה אברהם', family: 'מיכל כהן', disabilities: 'אורי מזרחי', rehab: 'תמר חדד' },
+            { day: 'רביעי', date: '23/12/2026', isToday: false, law: 'שגיב בן ישר', elderly: 'מיכל כהן', youth: 'נועה אברהם', family: 'דנה לוי', disabilities: 'אורי מזרחי', rehab: 'תמר חדד' },
+            { day: 'חמישי', date: '24/12/2026', isToday: false, law: 'אורי מזרחי', elderly: 'דנה לוי', youth: 'נועה אברהם', family: 'מיכל כהן', disabilities: 'שגיב בן ישר', rehab: 'תמר חדד' },
+            { day: 'שישי', date: '25/12/2026', isToday: false, law: 'שגיב בן ישר', elderly: 'שגיב בן ישר', youth: 'נועה אברהם', family: 'תמר חדד', disabilities: 'אורי מזרחי', rehab: 'תמר חדד' },
+            { day: 'שבת', date: '26/12/2026', isToday: false, law: 'דנה לוי', elderly: 'דנה לוי', youth: 'נועה אברהם', family: 'מיכל כהן', disabilities: 'אורי מזרחי', rehab: 'תמר חדד' }
+        ];
+
+        const SEED_INCIDENTS = [
+            {
+                id: 'inc-101',
+                createdAt: '22/12/2026 16:40',
+                caseId: 'מוקד #408 (ש.ר)',
+                source: 'מוקד 106',
+                domain: 'חוק סדרי דין וחוסים',
+                urgency: 'דחוף מיידי',
+                description: 'דיווח משכנים על אזרח ותיק כבן 84 המתגורר בגפו, נשמע מבולבל, דלת הדירה פתוחה ולא נפתח מענה טלפוני.',
+                actions: 'נוצר קשר עם משטרה 100 ומד"א 101 לבדיקת שלום. תואמה הגעה מיידית לכתובת ובדיקת קיום אפוטרופוס במאגר.',
+                status: 'ממתין לחפיפה',
+                nextWorker: 'דנה לוי',
+                directWorker: 'שגיב בן ישר'
+            },
+            {
+                id: 'inc-102',
+                createdAt: '22/12/2026 14:15',
+                caseId: 'א.כ (קטין)',
+                source: 'משטרה',
+                domain: 'חוק נוער',
+                urgency: 'דחוף',
+                description: 'פניית חוקר משטרה בעקבות דיווח על קטין שנעדר מביתו וזוהה בתחנה סמוכה.',
+                actions: 'שיחה ראשונית עם הקטין והוריו, הערכת מוגנות ראשונית. אין צורך בצו חירום כרגע, נקבעה פגישה למחר בבוקר.',
+                status: 'הועבר לעו"ס מטפל',
+                nextWorker: 'נועה אברהם',
+                directWorker: 'נועה אברהם'
+            },
+            {
+                id: 'inc-103',
+                createdAt: '21/12/2026 21:05',
+                caseId: 'מוקד #399 (ר.מ)',
+                source: 'בי"ח / מד"א',
+                domain: 'משפחה',
+                urgency: 'דחוף מיידי',
+                description: 'פניית עו"ס מיון בגין חשד לאלימות במשפחה. הנפגעת מעוניינת בבדיקת פתרון לינה בטוח ללילה.',
+                actions: 'בוצעה הערכת מסוכנות טלפונית, תואם שיבוץ למקלט חירום בליווי משטרתי. נשלח דיווח מסכם לראש הצוות.',
+                status: 'בטיפול',
+                nextWorker: 'מיכל כהן',
+                directWorker: 'תמר חדד'
+            }
+        ];
+
+        const FLOWCHARTS = {
+            elderly_law: {
+                title: 'חוסים וקשישים (חוק סדרי דין / חוק חוסים)',
+                subtitle: 'הליך טיפול במצבי הזנחה, חוסר ישע, סכנה מיידית וצורך בצווי חירום',
+                steps: [
+                    { type: 'start', title: 'קבלת דיווח ממוקד 106 / משטרה / בי"ח', desc: 'איסוף פרטים ראשוניים: מיקום, גיל, האם קיים קשר משפחתי ידוע והאם מוכר לאגף הרווחה.' },
+                    { type: 'decision', title: 'האם קיימת סכנה מיידית לחיים או לשלמות הגוף?', yes: 'הזנקה מיידית של משטרה 100 ומד"א 101 לפריצת דלת / פינוי רפואי.', no: 'ביצוע בירור טלפוני והערכת מסוכנות תוך עד 4 שעות.' },
+                    { type: 'action', title: 'בדיקת מעמד משפטי ואפוטרופסות', desc: 'בדיקה האם מונה אפוטרופוס / ייפוי כוח מתמשך. פנייה לעו"ס לחוק סדרי דין וחוסים (שגיב בן ישר) במידת הצורך.' },
+                    { type: 'action', title: 'תיעוד משפטי והפניית חירום', desc: 'רישום דוח אירוע מפורט. אם החסוי מסרב לטיפול ויש סכנת חיים – שקילת פנייה לבית משפט לצו הגנה לחוסים.' },
+                    { type: 'emergency', title: 'אנשי קשר קריטיים', contacts: ['משטרה: 100', 'מד"א: 101', 'עו"ס מחוזית לחוק חוסים', 'מוקד 106 אור יהודה'] },
+                    { type: 'end', title: 'חפיפה לעו"ס המטפל / משמרת הבאה', desc: 'הפקת הודעת חפיפה בלשונית "דיווח, מעקב וחפיפה" ושליחה לעו"ס קשישים מטפל ולכונן הנכנס.' }
+                ]
+            },
+            youth: {
+                title: 'חוק נוער וילדים בסיכון',
+                subtitle: 'הגנה על קטינים, חובת דיווח, התערבות משטרתית והוצאה בצו חירום',
+                steps: [
+                    { type: 'start', title: 'קבלת פנייה על קטין במצוקה / פגיעה / הזנחה', desc: 'רישום גיל הקטין, מיקום נוכחי, זהות המדווח והקשר שלו לקטין.' },
+                    { type: 'decision', title: 'האם הקטין בסכנה מיידית או ללא השגחה בטוחה?', yes: 'תיאום מיידי עם משטרה 100 והגעת עו"ס חוק נוער לזירה.', no: 'איסוף מידע מגורמי חינוך/משפחה ושיחת הערכת מוגנות.' },
+                    { type: 'action', title: 'בדיקת פתרונות הגנה מידיים', desc: 'בדיקת אפשרות למשמורת אצל קרוב משפחה מוגן. אם אין – הפעלת חובת הגנה והפניה למרכז הגנה / קלט חירום.' },
+                    { type: 'action', title: 'הליכי חוק נוער (צו חירום)', desc: 'במקרה של הוצאה מהבית – חתימה על צו חירום באישור עו"ס ראשי/מחוזי לחוק נוער ועדכון בית משפט לנוער תוך 24 שעות.' },
+                    { type: 'emergency', title: 'אנשי קשר קריטיים', contacts: ['משטרה: 100', 'מוקד רווחה ארצי: 118', 'חוקרי ילדים', 'מרכז הגנה'] },
+                    { type: 'end', title: 'תיעוד וחפיפה מחייבת', desc: 'תיעוד ביומן כוננות והעברת דוח מפורט לעו"ס לחוק נוער וראש צוות משפחה.' }
+                ]
+            },
+            family: {
+                title: 'משפחה וזוגיות (אלימות במשפחה)',
+                subtitle: 'הערכת מסוכנות, הגנה על נפגעי אלימות והפניה למקלטים',
+                steps: [
+                    { type: 'start', title: 'קבלת דיווח ממוקד / משטרה / מיון', desc: 'הבטחת פרטיות המתקשר/ת ווידוא שניתן לדבר בבטחה וללא נוכחות הגורם הפוגע.' },
+                    { type: 'decision', title: 'האם קיימת סכנה מיידית לחיים או איום חמור?', yes: 'ניתוב מיידי למשטרה 100 ושמירת קו פתוח במידת האפשר.', no: 'ביצוע הערכת מסוכנות ראשונית והדרכה ליצירת תכנית ביטחון.' },
+                    { type: 'action', title: 'תיאום לינה בטוחה / מקלט', desc: 'במידה ונדרשת הרחקה מיידית – בדיקת מקום פנוי במקלט חירום או דירת מעבר דרך מוקד 118.' },
+                    { type: 'action', title: 'התייחסות לילדים בבית', desc: 'אם ישנם קטינים עדים לאלימות – עירוב מיידי של עו"ס לחוק נוער.' },
+                    { type: 'emergency', title: 'אנשי קשר קריטיים', contacts: ['משטרה: 100', 'קו חירום אלמ"ב: 118', 'מקלטים מחוזיים', 'מרכז למניעת אלמ"ב'] },
+                    { type: 'end', title: 'חפיפה להמשך ליווי', desc: 'העברת הודעת חפיפה עם פרטי המענה שניתן לעו"ס משפחה מטפל.' }
+                ]
+            },
+            disabilities: {
+                title: 'מוגבלויות (מש"ה / אוטיזם / נכות פיזית)',
+                subtitle: 'התאמות תקשורת, מצבי משבר התנהגותיים ופתרונות חירום',
+                steps: [
+                    { type: 'start', title: 'פנייה בנוגע לאדם עם מוגבלות במצוקה', desc: 'בדיקת סוג המוגבלות, דרכי תקשורת מועדפות, רגישויות ותרופות קבועות.' },
+                    { type: 'decision', title: 'האם קיימת סכנה פיזית / היעדר השגחה?', yes: 'הזנקה של משטרה/מד"א תוך עדכון מראש על אופי המוגבלות למניעת הסלמה.', no: 'הרגעת המשפחה/הדייר ובניית מענה תומך מרחוק או בביקור.' },
+                    { type: 'action', title: 'איתור מסגרת / גורם תמיכה מוכר', desc: 'בדיקה האם הפונה משובץ במסגרת יום/דיור ואיתור מדריך או רכז שילוב.' },
+                    { type: 'action', title: 'פתרון לינה / השגחה חירום', desc: 'אם המטפל העיקרי נעדר/מאושפז – תיאום חירום מול מפקח מחוזי או מרכז שהייה חלופי.' },
+                    { type: 'emergency', title: 'אנשי קשר קריטיים', contacts: ['משטרה: 100', 'מד"א: 101', 'אלו"ט / אקים חירום', 'מפקח מחוזי מוגבלויות'] },
+                    { type: 'end', title: 'חפיפה ומעקב', desc: 'תיעוד צרכים מיוחדים והעברה לעו"ס מוגבלויות מטפל לבוקר המחרת.' }
+                ]
+            },
+            rehab: {
+                title: 'שיקום (בריאות הנפש והתערבות משברית)',
+                subtitle: 'הרגעת משבר נפשי, תיאום מול פסיכיאטר מחוזי וסל שיקום',
+                steps: [
+                    { type: 'start', title: 'פנייה בגין משבר נפשי / הידרדרות תפקודית', desc: 'איסוף מידע על מצב נפשי נוכחי, מעורבות סל שיקום, גורם מטפל ומערכת תמיכה.' },
+                    { type: 'decision', title: 'האם קיימת סכנה אובדנית או סכנה לזולת?', yes: 'הזנקת מד"א 101 ומשטרה 100 ופנייה לפסיכיאטר מחוזי במקרה של צורך בבדיקה כפויה.', no: 'שיחת תמיכה והרגעה, בדיקת שיתוף פעולה עם המערכת המטפלת.' },
+                    { type: 'action', title: 'איתור איש קשר במרפאה / דיור מוגן', desc: 'חיבור בין הפונה למדריך/מתאם טיפול בסל שיקום או הפניה ל"בית מאזן".' },
+                    { type: 'action', title: 'תיעוד רגיש', desc: 'שמירה קפדנית על סודיות רפואית, רישום הפעולות העובדתיות בלבד.' },
+                    { type: 'emergency', title: 'אנשי קשר קריטיים', contacts: ['מד"א: 101', 'משטרה: 100', 'ער"ן: 1201', 'פסיכיאטר מחוזי'] },
+                    { type: 'end', title: 'העברה לחפיפה', desc: 'יצירת סיכום חפיפה לעו"ס שיקום להמשך קשר עם מתאם הטיפול.' }
+                ]
+            }
+        };
+
+        // ==========================================
+        // 2. STATE MANAGEMENT (localStorage)
+        // ==========================================
+        const STORAGE_KEYS = {
+            workers: 'oy_welfare_workers_v1',
+            schedule: 'oy_welfare_schedule_v1',
+            incidents: 'oy_welfare_incidents_v1'
+        };
+
+        let workers = loadState(STORAGE_KEYS.workers, SEED_WORKERS);
+        let schedule = loadState(STORAGE_KEYS.schedule, SEED_SCHEDULE);
+        let incidents = loadState(STORAGE_KEYS.incidents, SEED_INCIDENTS);
+
+        let activeRoleFilter = 'הכל';
+        let activeIncidentFilter = 'הכל';
+        let activeFlowchartKey = 'elderly_law';
+
+        function loadState(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+            } catch (e) {
+                return JSON.parse(JSON.stringify(fallback));
+            }
+        }
+
+        function saveState(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (e) {
+                console.error('Failed to save state:', e);
+            }
+        }
+
+        // ==========================================
+        // 3. UI INITIALIZATION & TABS
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setupNavigation();
+            populateFormSelects();
+            renderAll();
+
+            // Search listener
+            document.getElementById('workerSearch').addEventListener('input', renderDirectory);
+
+            // Forms
+            document.getElementById('incidentForm').addEventListener('submit', handleIncidentSubmit);
+            document.getElementById('workerForm').addEventListener('submit', handleWorkerSubmit);
+            document.getElementById('shiftForm').addEventListener('submit', handleShiftSubmit);
+        });
+
+        function setupNavigation() {
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    // Update buttons
+                    buttons.forEach(b => {
+                        b.classList.remove('active', 'border-primary-500', 'text-white');
+                        b.classList.add('border-transparent', 'text-slate-300');
+                    });
+                    btn.classList.add('active', 'border-primary-500', 'text-white');
+                    btn.classList.remove('border-transparent', 'text-slate-300');
+
+                    // Update tabs
+                    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.add('hidden'));
+                    document.getElementById(`tab-${target}`).classList.remove('hidden');
+                    lucide.createIcons();
+                });
+            });
+        }
+
+        function populateFormSelects() {
+            // Incident domain select & Worker role select
+            const incDomain = document.getElementById('incDomain');
+            const wRole = document.getElementById('wRole');
+            const sRoleKey = document.getElementById('sRoleKey');
+            incDomain.innerHTML = '';
+            wRole.innerHTML = '';
+            sRoleKey.innerHTML = '';
+
+            ROLES.forEach(r => {
+                incDomain.innerHTML += `<option value="${r.label}">${r.label}</option>`;
+                wRole.innerHTML += `<option value="${r.label}">${r.label}</option>`;
+                sRoleKey.innerHTML += `<option value="${r.key}">${r.shortLabel}</option>`;
+            });
+
+            // Shift day select
+            const sDayIndex = document.getElementById('sDayIndex');
+            sDayIndex.innerHTML = '';
+            schedule.forEach((row, idx) => {
+                sDayIndex.innerHTML += `<option value="${idx}">${row.day} (${row.date})</option>`;
+            });
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderDirectory();
+            renderIncidents();
+            renderFlowchartTabs();
+            renderFlowchart();
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 4. DASHBOARD & SCHEDULE RENDERING
+        // ==========================================
+        function getWorkerByName(name) {
+            return workers.find(w => w.name === name);
+        }
+
+        function renderDashboard() {
+            const todayRow = schedule.find(r => r.isToday) || schedule[0];
+
+            // Quick Dial Banner Buttons
+            const quickDial = document.getElementById('todayQuickDial');
+            const featured = [
+                { roleLabel: 'חוק וסדרי דין', name: todayRow.law },
+                { roleLabel: 'קשישים', name: todayRow.elderly },
+                { roleLabel: 'חוק נוער', name: todayRow.youth }
+            ];
+            quickDial.innerHTML = featured.map(f => {
+                const w = getWorkerByName(f.name);
+                const phone = w ? w.phone : '';
+                return `
+                    <a href="tel:${phone.replace(/-/g, '')}" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 px-3.5 py-2 rounded-xl flex items-center gap-2.5 transition">
+                        <div class="bg-emerald-500/20 p-1.5 rounded-lg text-emerald-300">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[11px] text-primary-100 leading-none mb-0.5">${f.roleLabel}</div>
+                            <div class="text-sm font-bold leading-none">${f.name}</div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+
+            // Stats Row
+            const openIncidents = incidents.filter(i => i.status !== 'נסגר').length;
+            const awaitingHandover = incidents.filter(i => i.status === 'ממתין לחפיפה').length;
+            const urgentCount = incidents.filter(i => i.urgency === 'דחוף מיידי' && i.status !== 'נסגר').length;
+
+            document.getElementById('dashboardStats').innerHTML = `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-3.5">
+                    <div class="bg-teal-50 text-teal-600 p-3 rounded-xl"><i data-lucide="users" class="w-5 h-5"></i></div>
+                    <div>
+                        <div class="text-2xl font-bold text-slatebrand-900">${workers.length}</div>
+                        <div class="text-xs text-slate-500">כוננים רשומים</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-3.5">
+                    <div class="bg-sky-50 text-sky-600 p-3 rounded-xl"><i data-lucide="clipboard-list" class="w-5 h-5"></i></div>
+                    <div>
+                        <div class="text-2xl font-bold text-slatebrand-900">${openIncidents}</div>
+                        <div class="text-xs text-slate-500">פניות פתוחות</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-3.5">
+                    <div class="bg-amber-50 text-amber-600 p-3 rounded-xl"><i data-lucide="repeat" class="w-5 h-5"></i></div>
+                    <div>
+                        <div class="text-2xl font-bold text-slatebrand-900">${awaitingHandover}</div>
+                        <div class="text-xs text-slate-500">ממתינים לחפיפה</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-3.5">
+                    <div class="bg-rose-50 text-rose-600 p-3 rounded-xl"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+                    <div>
+                        <div class="text-2xl font-bold text-slatebrand-900">${urgentCount}</div>
+                        <div class="text-xs text-slate-500">דחוף מיידי פתוח</div>
+                    </div>
+                </div>
+            `;
+
+            // Schedule Table
+            const tbody = document.getElementById('scheduleTableBody');
+            tbody.innerHTML = schedule.map((row, idx) => `
+                <tr class="${row.isToday ? 'bg-primary-50/70 font-medium' : 'hover:bg-slate-50'} transition">
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-slatebrand-900">יום ${row.day}</span>
+                            ${row.isToday ? '<span class="bg-primary-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">היום</span>' : ''}
+                        </div>
+                        <div class="text-xs text-slate-500">${row.date}</div>
+                    </td>
+                    ${ROLES.map(r => `
+                        <td class="py-3 px-3">
+                            <button onclick="quickEditShift(${idx}, '${r.key}', '${row[r.key]}')" class="text-right w-full px-2.5 py-1.5 rounded-lg hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition text-slate-800 text-xs sm:text-sm">
+                                ${row[r.key]}
+                            </button>
+                        </td>
+                    `).join('')}
+                </tr>
+            `).join('');
+
+            // Datalist for shift modal
+            const datalist = document.getElementById('workersDatalist');
+            datalist.innerHTML = workers.map(w => `<option value="${w.name}">`).join('');
+        }
+
+        function quickEditShift(dayIdx, roleKey, currentName) {
+            document.getElementById('sDayIndex').value = dayIdx;
+            document.getElementById('sRoleKey').value = roleKey;
+            document.getElementById('sWorkerName').value = currentName;
+            openModal('shiftModal');
+        }
+
+        function openShiftModal() {
+            document.getElementById('sWorkerName').value = '';
+            openModal('shiftModal');
+        }
+
+        function handleShiftSubmit(e) {
+            e.preventDefault();
+            const dayIdx = parseInt(document.getElementById('sDayIndex').value);
+            const roleKey = document.getElementById('sRoleKey').value;
+            const workerName = document.getElementById('sWorkerName').value.trim();
+
+            if (workerName) {
+                schedule[dayIdx][roleKey] = workerName;
+                saveState(STORAGE_KEYS.schedule, schedule);
+                renderDashboard();
+                lucide.createIcons();
+                closeModal('shiftModal');
+                showToast('לוח הכוננות עודכן בהצלחה');
+            }
+        }
+
+        // ==========================================
+        // 5. DIRECTORY RENDERING
+        // ==========================================
+        function renderDirectory() {
+            // Pills
+            const pillContainer = document.getElementById('roleFilterPills');
+            const filterOptions = ['הכל', ...ROLES.map(r => r.label)];
+            pillContainer.innerHTML = filterOptions.map(role => {
+                const active = role === activeRoleFilter;
+                return `
+                    <button onclick="setRoleFilter('${role}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${active ? 'bg-slatebrand-900 text-white border-slatebrand-900' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                        ${role}
+                    </button>
+                `;
+            }).join('');
+
+            const query = document.getElementById('workerSearch').value.trim().toLowerCase();
+            const filtered = workers.filter(w => {
+                const matchesRole = activeRoleFilter === 'הכל' || w.role === activeRoleFilter;
+                const matchesSearch = !query ||
+                    w.name.toLowerCase().includes(query) ||
+                    w.role.toLowerCase().includes(query) ||
+                    w.phone.includes(query) ||
+                    (w.expertise && w.expertise.toLowerCase().includes(query)) ||
+                    (w.backup && w.backup.toLowerCase().includes(query));
+                return matchesRole && matchesSearch;
+            });
+
+            const grid = document.getElementById('workersGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-500 border border-slate-200">לא נמצאו כוננים התואמים את החיפוש.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(w => {
+                const roleMeta = ROLES.find(r => r.label === w.role) || { badgeClass: 'bg-slate-100 text-slate-700 border-slate-200' };
+                const cleanPhone = w.phone.replace(/[^0-9]/g, '');
+                const waPhone = cleanPhone.startsWith('0') ? '972' + cleanPhone.slice(1) : cleanPhone;
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-primary-100 text-primary-800 flex items-center justify-center font-bold text-lg shrink-0">
+                                        ${w.name.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-slatebrand-900 text-base">${w.name}</h3>
+                                        <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border mt-0.5 ${roleMeta.badgeClass}">${w.role}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">${w.expertise || 'עו"ס כונן/ית באגף הרווחה אור יהודה'}</p>
+                            <div class="text-xs text-slate-500 flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-400"></i>
+                                גיבוי: <strong class="text-slate-700">${w.backup || 'לא צוין'}</strong>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                            <a href="tel:${cleanPhone}" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                                <span dir="ltr">${w.phone}</span>
+                            </a>
+                            <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition" title="שלח WhatsApp">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                וואטסאפ
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function setRoleFilter(role) {
+            activeRoleFilter = role;
+            renderDirectory();
+        }
+
+        function openWorkerModal() {
+            document.getElementById('workerForm').reset();
+            openModal('workerModal');
+        }
+
+        function handleWorkerSubmit(e) {
+            e.preventDefault();
+            const newWorker = {
+                id: 'w-' + Date.now(),
+                name: document.getElementById('wName').value.trim(),
+                role: document.getElementById('wRole').value,
+                phone: document.getElementById('wPhone').value.trim(),
+                backup: document.getElementById('wBackup').value.trim() || 'לא צוין',
+                expertise: document.getElementById('wExpertise').value.trim()
+            };
+            workers.unshift(newWorker);
+            saveState(STORAGE_KEYS.workers, workers);
+            renderAll();
+            closeModal('workerModal');
+            showToast('הכונן/ית נוספ/ה בהצלחה לרשימה');
+        }
+
+        // ==========================================
+        // 6. INCIDENTS & HANDOVER RENDERING
+        // ==========================================
+        function handleIncidentSubmit(e) {
+            e.preventDefault();
+            const now = new Date();
+            const formattedDate = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            const newInc = {
+                id: 'inc-' + Date.now(),
+                createdAt: formattedDate,
+                caseId: document.getElementById('incCaseId').value.trim(),
+                source: document.getElementById('incSource').value,
+                domain: document.getElementById('incDomain').value,
+                urgency: document.getElementById('incUrgency').value,
+                description: document.getElementById('incDesc').value.trim(),
+                actions: document.getElementById('incActions').value.trim(),
+                status: document.getElementById('incStatus').value,
+                nextWorker: document.getElementById('incNextWorker').value.trim() || 'לא צוין',
+                directWorker: document.getElementById('incDirectWorker').value.trim() || 'לא צוין'
+            };
+
+            incidents.unshift(newInc);
+            saveState(STORAGE_KEYS.incidents, incidents);
+            e.target.reset();
+            renderAll();
+            showToast('הדיווח נשמר בהצלחה ביומן הכוננות');
+        }
+
+        function renderIncidents() {
+            const statuses = ['הכל', 'בטיפול', 'ממתין לחפיפה', 'הועבר לעו"ס מטפל', 'נסגר'];
+            document.getElementById('incidentStatusFilters').innerHTML = statuses.map(st => {
+                const active = st === activeIncidentFilter;
+                return `
+                    <button onclick="setIncidentFilter('${st}')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition border ${active ? 'bg-slatebrand-900 text-white border-slatebrand-900' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                        ${st}
+                    </button>
+                `;
+            }).join('');
+
+            const filtered = activeIncidentFilter === 'הכל' ? incidents : incidents.filter(i => i.status === activeIncidentFilter);
+            const list = document.getElementById('incidentsList');
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">אין דיווחים בסטטוס שנבחר.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(inc => {
+                const urgencyBadge = inc.urgency === 'דחוף מיידי'
+                    ? 'bg-rose-100 text-rose-800 border-rose-200'
+                    : inc.urgency === 'דחוף'
+                        ? 'bg-amber-100 text-amber-800 border-amber-200'
+                        : 'bg-sky-100 text-sky-800 border-sky-200';
+
+                const statusBadge = inc.status === 'נסגר'
+                    ? 'bg-slate-100 text-slate-600'
+                    : inc.status === 'ממתין לחפיפה'
+                        ? 'bg-amber-100 text-amber-800'
+                        : inc.status === 'הועבר לעו"ס מטפל'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-teal-100 text-teal-800';
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-bold text-slatebrand-900 text-base">${inc.caseId}</span>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${urgencyBadge}">${inc.urgency}</span>
+                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${statusBadge}">${inc.status}</span>
+                                </div>
+                                <div class="text-xs text-slate-500 mt-1 flex items-center gap-2 flex-wrap">
+                                    <span>${inc.createdAt}</span>
+                                    <span>•</span>
+                                    <span>מקור: <strong>${inc.source}</strong></span>
+                                    <span>•</span>
+                                    <span>תחום: <strong>${inc.domain}</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-3 text-xs sm:text-sm space-y-1.5 border border-slate-100">
+                            <p><strong class="text-slate-700">תיאור:</strong> ${inc.description}</p>
+                            <p><strong class="text-slate-700">פעולות שננקטו:</strong> ${inc.actions}</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <div class="flex flex-wrap gap-3 text-xs text-slate-600">
+                                <span><i data-lucide="arrow-left-right" class="w-3.5 h-3.5 inline text-primary-600"></i> כונן הבא: <strong class="text-slate-800">${inc.nextWorker}</strong></span>
+                                <span><i data-lucide="user-check" class="w-3.5 h-3.5 inline text-primary-600"></i> מטפל ישיר: <strong class="text-slate-800">${inc.directWorker}</strong></span>
+                            </div>
+                            <button onclick="openHandoverModal('${inc.id}')" class="inline-flex items-center justify-center gap-1.5 bg-slatebrand-900 hover:bg-slatebrand-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm shrink-0">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                הפק הודעת חפיפה
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function setIncidentFilter(status) {
+            activeIncidentFilter = status;
+            renderIncidents();
+        }
+
+        function openHandoverModal(incId) {
+            const inc = incidents.find(i => i.id === incId);
+            if (!inc) return;
+
+            const summary = `🔔 *סיכום חפיפה - כוננות רווחה אור יהודה*
+--------------------------------
+📅 תאריך ושעה: ${inc.createdAt}
+🆔 מזהה פנייה: ${inc.caseId}
+📌 מקור הפנייה: ${inc.source}
+🏷 תחום/תפקיד: ${inc.domain}
+⚠️ רמת דחיפות: ${inc.urgency}
+📊 סטטוס: ${inc.status}
+
+📝 *תיאור האירוע:*
+${inc.description}
+
+✅ *פעולות שננקטו במשמרת:*
+${inc.actions}
+
+👥 *להמשך טיפול:*
+• עו"ס הבא בכוננות: ${inc.nextWorker}
+• עו"ס מטפל ישיר: ${inc.directWorker}
+
+_(תזכורת: אין להעביר מידע רפואי/מזהה רגיש בקבוצות פתוחות. יש לעדכן במערכת העירונית המאובטחת)_`;
+
+            document.getElementById('handoverText').value = summary;
+            openModal('handoverModal');
+        }
+
+        function copyHandoverText() {
+            const textarea = document.getElementById('handoverText');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('הודעת החפיפה הועתקה ללוח בהצלחה!');
+            } catch (err) {
+                showToast('לא ניתן להעתיק אוטומטית, אנא סמן והעתק ידנית');
+            }
+        }
+
+        // ==========================================
+        // 7. FLOWCHARTS RENDERING
+        // ==========================================
+        function renderFlowchartTabs() {
+            const container = document.getElementById('flowchartTabs');
+            container.innerHTML = Object.entries(FLOWCHARTS).map(([key, fc]) => {
+                const active = key === activeFlowchartKey;
+                return `
+                    <button onclick="selectFlowchart('${key}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${active ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                        ${fc.title}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectFlowchart(key) {
+            activeFlowchartKey = key;
+            renderFlowchartTabs();
+            renderFlowchart();
+            lucide.createIcons();
+        }
+
+        function renderFlowchart() {
+            const fc = FLOWCHARTS[activeFlowchartKey];
+            const container = document.getElementById('flowchartContainer');
+
+            let html = `
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-bold text-slatebrand-900">${fc.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">${fc.subtitle}</p>
+                </div>
+            `;
+
+            fc.steps.forEach((step, idx) => {
+                if (idx > 0) {
+                    html += `<div class="flow-connector"></div>`;
+                }
+
+                if (step.type === 'start') {
+                    html += `
+                        <div class="bg-slatebrand-900 text-white rounded-2xl p-4 sm:p-5 shadow-md text-center">
+                            <div class="inline-flex items-center gap-1.5 text-[11px] bg-white/15 px-2.5 py-0.5 rounded-full mb-2">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5 text-primary-300"></i> שלב ראשון • קבלת פנייה
+                            </div>
+                            <h4 class="font-bold text-base sm:text-lg">${step.title}</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">${step.desc}</p>
+                        </div>
+                    `;
+                } else if (step.type === 'decision') {
+                    html += `
+                        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-sm">
+                            <div class="text-center mb-3">
+                                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-200/70 px-3 py-1 rounded-full mb-2">
+                                    <i data-lucide="help-circle" class="w-4 h-4"></i> צומת החלטה קריטית
+                                </div>
+                                <h4 class="font-bold text-amber-950 text-base">${step.title}</h4>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                                    <strong class="text-rose-800 block mb-1">✓ כן (סכנה מיידית):</strong>
+                                    <p class="text-rose-900">${step.yes}</p>
+                                </div>
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                                    <strong class="text-emerald-800 block mb-1">✗ לא (אינו מיידי):</strong>
+                                    <p class="text-emerald-900">${step.no}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (step.type === 'action') {
+                    html += `
+                        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex items-start gap-3.5">
+                            <div class="bg-primary-100 text-primary-700 p-2.5 rounded-xl shrink-0">
+                                <i data-lucide="check-square" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slatebrand-900 text-sm sm:text-base">${step.title}</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${step.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (step.type === 'emergency') {
+                    html += `
+                        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+                            <h4 class="font-bold text-rose-900 text-sm flex items-center gap-2 mb-3">
+                                <i data-lucide="phone-forwarded" class="w-4 h-4"></i>
+                                ${step.title}
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${step.contacts.map(c => `<span class="bg-white border border-rose-200 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs">${c}</span>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (step.type === 'end') {
+                    html += `
+                        <div class="bg-primary-700 text-white rounded-2xl p-4 sm:p-5 shadow-md text-center">
+                            <div class="inline-flex items-center gap-1.5 text-[11px] bg-white/15 px-2.5 py-0.5 rounded-full mb-2">
+                                <i data-lucide="flag" class="w-3.5 h-3.5 text-emerald-300"></i> סיום משמרת והעברת מקל
+                            </div>
+                            <h4 class="font-bold text-base">${step.title}</h4>
+                            <p class="text-xs sm:text-sm text-primary-100 mt-1">${step.desc}</p>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // 8. MODAL & TOAST HELPERS
+        // ==========================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
