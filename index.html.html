@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>כוננות אגף הרווחה - ינואר 2027 (מתכונת חדשה)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+            },
+            tealaccent: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      table {
+        font-size: 11px !important;
+      }
+      th, td {
+        padding: 4px 6px !important;
+      }
+      select {
+        appearance: none;
+        -webkit-appearance: none;
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- התראה / הודעת Toast צפה -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print pointer-events-none"></div>
+
+  <!-- כותרת עליונה -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-700 to-tealaccent-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">כוננות אגף הרווחה - ינואר 2027 (מתכונת חדשה)</h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+            שעות כוננות: ימי חול <strong>16:00-24:00</strong> | סופ"ש וחגים <strong>8:00-24:00 (2 משמרות)</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- פעולות מהירות: החלפת משמרת, גיבוי, אקסל והדפסה -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openSwapModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-tealaccent-600 hover:bg-tealaccent-700 text-white transition cursor-pointer shadow-sm">
+          🔄 החלפת משמרת
+        </button>
+
+        <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer">
+          📊 ייצוא לאקסל (CSV)
+        </button>
+
+        <button onclick="exportData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          ייצוא JSON
+        </button>
+
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          ייבוא JSON
+          <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+        </label>
+
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition cursor-pointer shadow-sm">
+          🖨️ הדפס
+        </button>
+      </div>
+    </div>
+
+    <!-- ניווט לשוניות -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100">
+      <nav class="flex overflow-x-auto custom-scroll gap-1.5 py-2" id="tabs-nav">
+        <button data-tab="schedule" onclick="switchTab('schedule')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <span>📅</span> לוח כוננות חודשי
+        </button>
+        <button data-tab="swaps" onclick="switchTab('swaps')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🔄</span> יומן החלפות
+          <span id="swaps-badge" class="hidden text-xs bg-tealaccent-100 text-tealaccent-800 px-1.5 py-0.2 rounded-full font-bold">0</span>
+        </button>
+        <button data-tab="balance" onclick="switchTab('balance')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <span>⚖️</span> מאזן ועומסים
+        </button>
+        <button data-tab="team" onclick="switchTab('team')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <span>📞</span> ספר טלפונים וצוות
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- תוכן ראשי -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- באנר בטיחות ופרטיות בולט -->
+    <section class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 sm:p-4 flex items-start gap-3 shadow-xs">
+      <span class="text-xl sm:text-2xl leading-none shrink-0 mt-0.5">⚠️</span>
+      <p class="text-xs sm:text-sm font-semibold text-amber-950 leading-relaxed">
+        אין לתת לתושבים את מספרי הטלפון הפרטיים של הכוננים — יש להתקשר לכונן ולבקש ממנו לקשר אותו עם התושב.
+      </p>
+    </section>
+
+    <!-- לוח עליון: מי בכוננות בתאריך הנבחר + כוננים מלווים + כוננות אלימות -->
+    <section class="grid grid-cols-1 xl:grid-cols-4 gap-4 no-print">
+      <!-- מי בכוננות (3 עמודות) -->
+      <div class="xl:col-span-3 bg-gradient-to-l from-brand-800 via-brand-700 to-tealaccent-700 rounded-2xl p-4 sm:p-5 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-300"></span>
+            </span>
+            <h2 class="text-base sm:text-lg font-bold">מי בכוננות בתאריך:</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="date" id="dashboard-date" onchange="renderDashboard()" class="text-xs sm:text-sm font-semibold text-slate-900 bg-white/95 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-300" />
+            <button onclick="setDashboardToJan1()" class="text-xs bg-white/15 hover:bg-white/25 border border-white/25 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              1/1/27
+            </button>
+          </div>
+        </div>
+
+        <div id="dashboard-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- מוזרק דינמית -->
+        </div>
+      </div>
+
+      <!-- אנשי קשר מיוחדים: כוננים מלווים + כוננות אלימות -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-1.5">
+            <span>🛡️</span> כוננים מלווים <span class="font-normal text-slate-500">(יציאה לשטח)</span>
+          </div>
+          <div id="escort-chips" class="flex flex-wrap gap-1.5">
+            <!-- מוזרק דינמית -->
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-3">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-rose-700 mb-1.5">
+            <span>🚨</span> כוננות אלימות <span class="font-normal text-rose-600">(חירום / אין ברירה)</span>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-rose-950">ורד גוטמן</div>
+              <div class="text-xs text-rose-800" dir="ltr" style="text-align:right">052-3938569</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="tel:0523938569" class="px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 transition">📞</a>
+              <a href="https://wa.me/972523938569" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-50 transition">💬</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- לשונית 1: לוח כוננות חודשי -->
+    <section id="tab-schedule" class="tab-content space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 print-card">
+        <div class="print-only mb-4 text-center border-b pb-2">
+          <h2 class="text-xl font-bold" id="print-title">כוננות אגף הרווחה - אור יהודה</h2>
+          <p class="text-xs text-slate-600 mt-1">ימי חול: 16:00-24:00 | סופ"ש וחגים: 8:00-24:00 (2 משמרות)</p>
+          <p class="text-xs font-bold text-red-700 mt-1">אין לתת לתושבים את מספרי הטלפון הפרטיים של הכוננים — יש להתקשר לכונן ולבקש ממנו לקשר אותו עם התושב.</p>
+        </div>
+
+        <!-- סרגל בחירת חודש, שנה ויצירת חודש חדש -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="changeMonth(-1)" title="חודש קודם" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <select id="select-month" onchange="onMonthYearChange()" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+            <select id="select-year" onchange="onMonthYearChange()" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+
+            <button onclick="changeMonth(1)" title="חודש הבא" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <button onclick="goToJan2027()" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 transition cursor-pointer">
+              ינואר 2027
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-member" onchange="renderSchedule()" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="all">הדגש / סנן כונן...</option>
+            </select>
+
+            <button onclick="autoFillEmptyMonth()" class="px-3 py-2 rounded-lg text-xs font-bold bg-tealaccent-50 text-tealaccent-800 border border-tealaccent-200 hover:bg-tealaccent-100 transition cursor-pointer">
+              ⚡ השלם שיבוץ מאוזן לחודש זה
+            </button>
+
+            <button onclick="openNewMonthModal()" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer">
+              + הכן חודש חדש
+            </button>
+          </div>
+        </div>
+
+        <!-- מקרא -->
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 mb-3 no-print">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-amber-50 border border-amber-300"></span> סוף שבוע (שישי-שבת)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-tealaccent-100 border border-tealaccent-500"></span> הכונן המסונן
+          </span>
+          <span class="text-slate-400 mr-auto">כל שינוי נשמר אוטומטית בדפדפן</span>
+        </div>
+
+        <!-- טבלת הלוח החודשי -->
+        <div class="overflow-x-auto custom-scroll rounded-xl border border-slate-200">
+          <table class="w-full text-right border-collapse min-w-[680px]">
+            <thead class="bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-3 w-36 sticky right-0 bg-slate-50 z-10 border-l border-slate-200">תאריך / יום</th>
+                <th class="py-3 px-3 min-w-[175px]">כונן כוללני</th>
+                <th class="py-3 px-3 min-w-[175px]">כונן מייעץ חוק נוער</th>
+                <th class="py-3 px-3 min-w-[175px]">ר"צ מייעץ כוללני</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody" class="divide-y divide-slate-200 text-sm">
+              <!-- מוזרק דינמית -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- לשונית 2: יומן החלפות -->
+    <section id="tab-swaps" class="tab-content hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">יומן החלפות בין כוננים</h2>
+            <p class="text-sm text-slate-500">תיעוד מלא של כל החלפת משמרת + העתקת הודעה מוכנה לעדכון קבוצת הוואטסאפ</p>
+          </div>
+          <button onclick="openSwapModal()" class="px-4 py-2 rounded-xl bg-tealaccent-600 hover:bg-tealaccent-700 text-white text-sm font-bold transition cursor-pointer shadow-sm">
+            🔄 בצע החלפה חדשה
+          </button>
+        </div>
+
+        <div id="swaps-list" class="space-y-3">
+          <!-- מוזרק דינמית -->
+        </div>
+      </div>
+    </section>
+
+    <!-- לשונית 3: מאזן ועומסים -->
+    <section id="tab-balance" class="tab-content hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">מאזן ועומסים חודשי</h2>
+            <p class="text-sm text-slate-500" id="balance-subtitle"></p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold w-fit">
+            סופ"ש = שישי + שבת (8:00-24:00)
+          </span>
+        </div>
+
+        <div id="balance-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <!-- מוזרק דינמית -->
+        </div>
+
+        <div class="overflow-x-auto custom-scroll rounded-xl border border-slate-200">
+          <table class="w-full text-right border-collapse min-w-[640px]">
+            <thead class="bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">שם הכונן</th>
+                <th class="py-3 px-4">סה"כ משמרות</th>
+                <th class="py-3 px-4">משמרות סופ"ש</th>
+                <th class="py-3 px-4">פירוט לפי תפקיד</th>
+                <th class="py-3 px-4 w-44">מדד עומס</th>
+              </tr>
+            </thead>
+            <tbody id="balance-tbody" class="divide-y divide-slate-200 text-sm">
+              <!-- מוזרק דינמית -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- לשונית 4: ספר טלפונים וצוות -->
+    <section id="tab-team" class="tab-content hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">ספר טלפונים וניהול אנשי צוות</h2>
+            <p class="text-sm text-slate-500">לחצו על הטלפון לחיוג ישיר או על וואטסאפ • ניתן להוסיף, לערוך או להסיר כוננים</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="team-search" oninput="renderTeam()" placeholder="חיפוש לפי שם או טלפון..." class="px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <button onclick="openMemberModal()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition cursor-pointer shadow-sm">
+              + הוסף כונן
+            </button>
+          </div>
+        </div>
+
+        <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- מוזרק דינמית -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- מודאל החלפת משמרת -->
+  <div id="swap-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-5 sm:p-6 border border-slate-200 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">🔄 החלפת משמרת בין כוננים</h3>
+        <button onclick="closeSwapModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="executeSwap(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">סוג התפקיד</label>
+          <select id="swap-role" onchange="updateSwapPreview()" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealaccent-500">
+            <!-- מוזרק דינמית -->
+          </select>
+        </div>
+
+        <!-- מצב החלפה -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+          <button type="button" id="swap-mode-mutual" onclick="setSwapMode('mutual')" class="py-2 rounded-lg transition bg-white text-slate-900 shadow-xs cursor-pointer">
+            החלפה הדדית (2 תאריכים)
+          </button>
+          <button type="button" id="swap-mode-replace" onclick="setSwapMode('replace')" class="py-2 rounded-lg transition text-slate-600 cursor-pointer">
+            החלפת מחליף (תאריך 1)
+          </button>
+        </div>
+
+        <!-- צד א' -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <div class="text-xs font-bold text-brand-700">משמרת א' (שמוחלפת)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-0.5">תאריך א'</label>
+              <input type="date" id="swap-date-a" onchange="updateSwapPreview()" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-0.5">כונן משובץ כעת</label>
+              <div id="swap-worker-a-display" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-sm font-bold text-slate-800">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- צד ב' - החלפה הדדית -->
+        <div id="swap-mutual-box" class="bg-tealaccent-50 border border-tealaccent-200 rounded-xl p-3 space-y-2">
+          <div class="text-xs font-bold text-tealaccent-800">משמרת ב' (להחלפה הדדית)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-tealaccent-700 mb-0.5">תאריך ב'</label>
+              <input type="date" id="swap-date-b" onchange="updateSwapPreview()" class="w-full px-2.5 py-1.5 rounded-lg border border-tealaccent-200 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-tealaccent-700 mb-0.5">כונן משובץ כעת</label>
+              <div id="swap-worker-b-display" class="px-2.5 py-1.5 rounded-lg bg-white border border-tealaccent-200 text-sm font-bold text-slate-800">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- צד ב' - מחליף לתאריך אחד -->
+        <div id="swap-replace-box" class="hidden bg-tealaccent-50 border border-tealaccent-200 rounded-xl p-3 space-y-2">
+          <div class="text-xs font-bold text-tealaccent-800">כונן מחליף לתאריך א'</div>
+          <select id="swap-replacement-worker" class="w-full px-2.5 py-2 rounded-lg border border-tealaccent-200 text-sm bg-white">
+            <!-- מוזרק דינמית -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">סיבה / הערה (אופציונלי)</label>
+          <input type="text" id="swap-note" placeholder="למשל: אילוץ משפחתי / הוחלף בתיאום טלפוני" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tealaccent-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSwapModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">
+            ביטול
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-tealaccent-600 hover:bg-tealaccent-700 text-white cursor-pointer shadow-sm">
+            בצע החלפה ותעד ביומן
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- מודאל יצירת חודש חדש -->
+  <div id="new-month-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">הכנת חודש חדש</h3>
+        <button onclick="closeNewMonthModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="createNewMonth(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">חודש</label>
+            <select id="new-month-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">שנה</label>
+            <select id="new-year-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">שיטת הכנה</label>
+          <select id="new-month-mode" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="auto">שיבוץ אוטומטי מאוזן לפי תפקידים</option>
+            <option value="blank">לוח ריק לשיבוץ ידני</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewMonthModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white cursor-pointer">צור חודש</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- מודאל הוספת/עריכת כונן -->
+  <div id="member-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="member-modal-title" class="text-lg font-bold text-slate-900">עריכת כונן</h3>
+        <button onclick="closeMemberModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveMember(event)" class="space-y-4">
+        <input type="hidden" id="member-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">שם מלא</label>
+          <input type="text" id="member-name" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">מספר טלפון</label>
+          <input type="tel" id="member-phone" dir="ltr" placeholder="050-0000000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm text-right focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-2">תפקידים משויכים</label>
+          <div id="member-roles-box" class="space-y-2 p-3 bg-slate-50 rounded-xl border border-slate-200"></div>
+        </div>
+        <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+          <input type="checkbox" id="member-escort" class="w-4 h-4 rounded text-brand-600" />
+          <span>כונן מלווה (זמין ליציאה לשטח)</span>
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMemberModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white cursor-pointer">שמור</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="text-center py-5 text-xs text-slate-400 no-print">
+    אגף הרווחה - אור יהודה • כל הנתונים נשמרים מקומית בדפדפן שלך בלבד (localStorage)
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'or_yehuda_welfare_oncall_v2';
+    const HEBREW_MONTHS = [
+      'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+      'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
+    ];
+    const HEBREW_DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+
+    let state = null;
+    let currentYear = 2027;
+    let currentMonth = 0; // ינואר = 0
+    let activeTab = 'schedule';
+    let swapMode = 'mutual';
+
+    // ==============================
+    // נתוני אמת - ינואר 2027 (טבלה של חוה) + ספר טלפונים מלא
+    // ==============================
+    function getDefaultData() {
+      const roles = [
+        { id: 'general', name: 'כונן כוללני' },
+        { id: 'youth_law', name: 'כונן מייעץ חוק נוער' },
+        { id: 'team_lead', name: 'ר"צ מייעץ כוללני' }
+      ];
+
+      const members = [
+        { id: 'anna', name: 'אנה גולן', phone: '058-7537681', roles: ['general', 'team_lead'], escort: false },
+        { id: 'efrat_m', name: 'אפרת משולם', phone: '050-7567899', roles: ['general'], escort: false },
+        { id: 'efrat_g', name: 'אפרת גרטן', phone: '', roles: ['general'], escort: false },
+        { id: 'hava_g', name: 'חוה גדליהו', phone: '052-2233426', roles: ['youth_law'], escort: false },
+        { id: 'hava_a', name: 'חווה עגיב', phone: '054-6308654', roles: ['team_lead'], escort: false },
+        { id: 'yochit', name: 'יוכית טל', phone: '050-8885672', roles: ['general'], escort: false },
+        { id: 'yael_s', name: 'יעל שלום', phone: '050-6223752', roles: ['general', 'team_lead'], escort: false },
+        { id: 'yael_k', name: 'יעל קוצר', phone: '051-586440', roles: ['youth_law'], escort: false },
+        { id: 'michal_b', name: 'מיכל בוגלה', phone: '053-2246242', roles: ['general'], escort: false },
+        { id: 'michal_m', name: 'מיכל מכלוף', phone: '052-8221282', roles: ['team_lead'], escort: false },
+        { id: 'maskit', name: 'משכית זוהר', phone: '054-5522150', roles: ['youth_law'], escort: false },
+        { id: 'suzi', name: 'סוזי מארק', phone: '050-5818476', roles: ['team_lead'], escort: false },
+        { id: 'roni', name: 'רוני חיים', phone: '052-3777694', roles: ['general', 'team_lead'], escort: true },
+        { id: 'ruth', name: 'רות יורוביץ', phone: '058-5931142', roles: ['general'], escort: true },
+        { id: 'reut', name: 'רעות בן סימון', phone: '058-5994156', roles: ['general'], escort: true },
+        { id: 'sagiv', name: 'שגיב בן ישר', phone: '050-8995199', roles: ['general'], escort: true },
+        { id: 'sagit', name: 'שגית אליאס', phone: '054-5377371', roles: ['general'], escort: false },
+        { id: 'shosh', name: 'שוש שטרק', phone: '050-6459637', roles: ['team_lead'], escort: false },
+        { id: 'shirli', name: 'שירלי דרוקר', phone: '052-8926352', roles: ['general'], escort: false }
+      ];
+
+      // מיפוי ימים 1-31 בינואר 2027 (לפי הטבלה המעודכנת של חוה)
+      const jan2027Rows = [
+        [1, 'sagiv', 'hava_g', 'michal_m'],
+        [2, 'shirli', 'hava_g', 'anna'],
+        [3, 'michal_b', 'hava_g', 'hava_a'],
+        [4, 'michal_b', 'yael_k', 'hava_a'],
+        [5, 'michal_b', 'yael_k', 'hava_a'],
+        [6, 'sagiv', 'yael_k', 'hava_a'],
+        [7, 'sagiv', 'hava_g', 'shosh'],
+        [8, 'sagit', 'hava_g', 'suzi'],
+        [9, 'yael_s', 'hava_g', 'hava_a'],
+        [10, 'reut', 'hava_g', 'hava_a'],
+        [11, 'reut', 'hava_g', 'hava_a'],
+        [12, 'ruth', 'yael_k', 'hava_a'],
+        [13, 'ruth', 'yael_k', 'hava_a'],
+        [14, 'sagit', 'hava_g', 'hava_a'],
+        [15, 'sagit', 'yael_k', 'shosh'],
+        [16, 'yael_s', 'yael_k', 'suzi'],
+        [17, 'reut', 'hava_g', 'hava_a'],
+        [18, 'reut', 'hava_g', 'hava_a'],
+        [19, 'yael_s', 'hava_g', 'hava_a'],
+        [20, 'sagiv', 'maskit', 'hava_a'],
+        [21, 'ruth', 'maskit', 'hava_a'],
+        [22, 'anna', 'maskit', 'michal_m'],
+        [23, 'efrat_g', 'maskit', 'yael_s'],
+        [24, 'roni', 'maskit', 'hava_a'],
+        [25, 'efrat_m', 'maskit', 'hava_a'],
+        [26, 'roni', 'maskit', 'hava_a'],
+        [27, 'shirli', 'maskit', 'hava_a'],
+        [28, 'shirli', 'maskit', 'hava_a'],
+        [29, 'roni', 'maskit', 'roni'],
+        [30, 'anna', 'maskit', 'roni'],
+        [31, 'michal_b', 'maskit', 'hava_a']
+      ];
+
+      const assignments = {};
+      jan2027Rows.forEach(([day, gen, youth, lead]) => {
+        const key = formatDateKey(2027, 0, day);
+        assignments[key] = {
+          general: gen,
+          youth_law: youth,
+          team_lead: lead
+        };
+      });
+
+      return { roles, members, assignments, swaps: [] };
+    }
+
+    // ==============================
+    // ניהול LocalStorage ועזר
+    // ==============================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.roles) && Array.isArray(parsed.members)) {
+            state = parsed;
+            if (!Array.isArray(state.swaps)) state.swaps = [];
+            return;
+          }
+        }
+      } catch (e) {}
+      state = getDefaultData();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('שגיאה בשמירת הנתונים בדפדפן', 'error');
+      }
+    }
+
+    function formatDateKey(year, month, day) {
+      return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function formatDateHebrew(dateKey) {
+      if (!dateKey) return '';
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dow = new Date(y, m - 1, d).getDay();
+      return `${d}/${m}/${y} (יום ${HEBREW_DAYS[dow]})`;
+    }
+
+    function cleanTel(phone) {
+      return (phone || '').replace(/[^\d+]/g, '');
+    }
+
+    function cleanWA(phone) {
+      let digits = (phone || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '972' + digits.substring(1);
+      return digits;
+    }
+
+    function getMemberById(id) {
+      return state.members.find(m => m.id === id) || null;
+    }
+
+    function getMemberName(id) {
+      const m = getMemberById(id);
+      return m ? m.name : 'לא שובץ';
+    }
+
+    function getRoleName(id) {
+      const r = state.roles.find(item => item.id === id);
+      return r ? r.name : id;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-slate-900 text-white border-emerald-400',
+        error: 'bg-rose-600 text-white border-rose-200',
+        info: 'bg-brand-700 text-white border-sky-200'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg border-r-4 text-sm font-medium transition-all duration-300 ${styles[type] || styles.success}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'הועתק בהצלחה!');
+      } catch (e) {
+        showToast('לא ניתן להעתיק אוטומטית', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==============================
+    // ניווט לשוניות
+    // ==============================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-bold transition flex items-center gap-1.5 bg-brand-50 text-brand-700 border border-brand-200';
+        } else {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100 border border-transparent';
+        }
+      });
+
+      if (tab === 'swaps') renderSwaps();
+      if (tab === 'balance') renderBalance();
+      if (tab === 'team') renderTeam();
+    }
+
+    // ==============================
+    // דשבורד עליון: מי בכוננות + מלווים
+    // ==============================
+    function setDashboardToJan1() {
+      document.getElementById('dashboard-date').value = '2027-01-01';
+      renderDashboard();
+    }
+
+    function renderEscortChips() {
+      const box = document.getElementById('escort-chips');
+      const escorts = state.members.filter(m => m.escort);
+      box.innerHTML = escorts.map(m => `
+        <a href="tel:${cleanTel(m.phone)}" title="לחץ לחיוג אל ${escapeHtml(m.name)}" class="text-xs font-semibold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full transition">
+          ${escapeHtml(m.name)}
+        </a>
+      `).join('') || '<span class="text-xs text-slate-400">לא הוגדרו מלווים</span>';
+    }
+
+    function renderDashboard() {
+      renderEscortChips();
+      const dateKey = document.getElementById('dashboard-date').value || '2027-01-01';
+      const dayAssign = state.assignments[dateKey] || {};
+      const container = document.getElementById('dashboard-cards');
+
+      container.innerHTML = state.roles.map(role => {
+        const member = getMemberById(dayAssign[role.id]);
+        if (!member) {
+          return `
+            <div class="bg-white/10 border border-white/20 rounded-xl p-3.5">
+              <div class="text-xs text-sky-100 font-semibold">${escapeHtml(role.name)}</div>
+              <div class="text-base font-bold text-white/70 mt-1">לא שובץ</div>
+            </div>
+          `;
+        }
+
+        const hasPhone = Boolean(member.phone && member.phone.trim());
+        const telHref = hasPhone ? `tel:${cleanTel(member.phone)}` : '#';
+        const waHref = hasPhone ? `https://wa.me/${cleanWA(member.phone)}?text=${encodeURIComponent(`שלום ${member.name}, פונה אליך בנוגע לכוננות בתאריך ${formatDateHebrew(dateKey)} (${role.name}).`)}` : '#';
+
+        return `
+          <div class="bg-white text-slate-900 rounded-xl p-3.5 shadow-sm flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="text-xs font-bold text-brand-700">${escapeHtml(role.name)}</div>
+              <div class="text-base font-extrabold text-slate-900 mt-0.5">${escapeHtml(member.name)}</div>
+              <div class="text-xs text-slate-500 mt-0.5" dir="ltr" style="text-align:right">
+                ${hasPhone ? escapeHtml(member.phone) : 'ללא מספר מוגדר'}
+              </div>
+            </div>
+            ${hasPhone ? `
+              <div class="flex items-center gap-2">
+                <a href="${telHref}" class="flex-1 text-center py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">📞 חיוג</a>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">💬 וואטסאפ</a>
+              </div>
+            ` : `
+              <button onclick="openMemberModal('${member.id}')" class="w-full py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                + הוסף מספר טלפון
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==============================
+    // לוח כוננות חודשי
+    // ==============================
+    function initMonthYearSelectors() {
+      const mSel = document.getElementById('select-month');
+      const newMSel = document.getElementById('new-month-select');
+      const mOpts = HEBREW_MONTHS.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+      mSel.innerHTML = mOpts;
+      newMSel.innerHTML = mOpts;
+      mSel.value = currentMonth;
+
+      const ySel = document.getElementById('select-year');
+      const newYSel = document.getElementById('new-year-select');
+      let yOpts = '';
+      for (let y = 2026; y <= 2031; y++) {
+        yOpts += `<option value="${y}">${y}</option>`;
+      }
+      ySel.innerHTML = yOpts;
+      newYSel.innerHTML = yOpts;
+      ySel.value = currentYear;
+      newYSel.value = currentYear;
+    }
+
+    function updateMemberFilter() {
+      const sel = document.getElementById('filter-member');
+      const prev = sel.value;
+      sel.innerHTML = `<option value="all">הדגש / סנן כונן...</option>` +
+        state.members.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function onMonthYearChange() {
+      currentMonth = parseInt(document.getElementById('select-month').value, 10);
+      currentYear = parseInt(document.getElementById('select-year').value, 10);
+      renderSchedule();
+      if (activeTab === 'balance') renderBalance();
+    }
+
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      } else if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      document.getElementById('select-month').value = currentMonth;
+      document.getElementById('select-year').value = currentYear;
+      renderSchedule();
+      if (activeTab === 'balance') renderBalance();
+    }
+
+    function goToJan2027() {
+      currentYear = 2027;
+      currentMonth = 0;
+      document.getElementById('select-month').value = currentMonth;
+      document.getElementById('select-year').value = currentYear;
+      renderSchedule();
+      if (activeTab === 'balance') renderBalance();
+    }
+
+    function renderSchedule() {
+      updateMemberFilter();
+      const filterMemberId = document.getElementById('filter-member').value;
+      document.getElementById('print-title').textContent = `כוננות אגף הרווחה - אור יהודה | ${HEBREW_MONTHS[currentMonth]} ${currentYear}`;
+
+      const tbody = document.getElementById('schedule-tbody');
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      let html = '';
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = new Date(currentYear, currentMonth, d).getDay();
+        const isWeekend = dow === 5 || dow === 6;
+        const key = formatDateKey(currentYear, currentMonth, d);
+        const dayAssign = state.assignments[key] || {};
+
+        const rowBg = isWeekend ? 'bg-amber-50/70 hover:bg-amber-50' : 'bg-white hover:bg-slate-50';
+        const stickyBg = isWeekend ? 'bg-amber-50' : 'bg-white';
+
+        html += `<tr class="${rowBg} transition">`;
+        html += `
+          <td class="py-2.5 px-3 sticky right-0 ${stickyBg} z-10 border-l border-slate-200 whitespace-nowrap">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">${d}/${currentMonth + 1}</span>
+              <span class="text-xs px-1.5 py-0.5 rounded font-semibold ${isWeekend ? 'bg-amber-200/80 text-amber-950' : 'bg-slate-100 text-slate-600'}">
+                יום ${HEBREW_DAYS[dow]}
+              </span>
+            </div>
+          </td>
+        `;
+
+        state.roles.forEach(role => {
+          const assignedId = dayAssign[role.id] || '';
+          const isMatch = filterMemberId !== 'all' && assignedId === filterMemberId;
+          const isDim = filterMemberId !== 'all' && assignedId !== filterMemberId;
+
+          const roleMembers = state.members.filter(m => m.roles.includes(role.id));
+          const otherMembers = state.members.filter(m => !m.roles.includes(role.id));
+
+          let opts = `<option value="">-- לא שובץ --</option>`;
+          if (roleMembers.length) {
+            opts += `<optgroup label="משויכים לתפקיד">`;
+            roleMembers.forEach(m => {
+              opts += `<option value="${m.id}" ${assignedId === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`;
+            });
+            opts += `</optgroup>`;
+          }
+          if (otherMembers.length) {
+            opts += `<optgroup label="שאר הצוות">`;
+            otherMembers.forEach(m => {
+              opts += `<option value="${m.id}" ${assignedId === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`;
+            });
+            opts += `</optgroup>`;
+          }
+
+          html += `
+            <td class="py-2 px-2.5 ${isDim ? 'opacity-35' : ''}">
+              <select
+                onchange="setAssignment('${key}', '${role.id}', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer ${
+                  isMatch
+                    ? 'bg-tealaccent-100 border-tealaccent-500 text-tealaccent-950 font-bold'
+                    : (assignedId ? 'bg-white border-slate-200 text-slate-800' : 'bg-slate-50 border-dashed border-slate-300 text-slate-400')
+                }"
+              >
+                ${opts}
+              </select>
+            </td>
+          `;
+        });
+
+        html += `</tr>`;
+      }
+
+      tbody.innerHTML = html;
+    }
+
+    function setAssignment(dateKey, roleId, memberId) {
+      if (!state.assignments[dateKey]) state.assignments[dateKey] = {};
+      if (!memberId) delete state.assignments[dateKey][roleId];
+      else state.assignments[dateKey][roleId] = memberId;
+      saveState();
+      renderDashboard();
+      if (activeTab === 'balance') renderBalance();
+      showToast('השיבוץ נשמר');
+    }
+
+    function autoFillEmptyMonth(targetYear = currentYear, targetMonth = currentMonth, overwrite = false) {
+      const daysInMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+      const counts = {};
+      state.members.forEach(m => { counts[m.id] = 0; });
+
+      if (!overwrite) {
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = formatDateKey(targetYear, targetMonth, d);
+          const dayAssign = state.assignments[key] || {};
+          Object.values(dayAssign).forEach(mid => {
+            if (counts[mid] !== undefined) counts[mid]++;
+          });
+        }
+      }
+
+      let filled = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(targetYear, targetMonth, d);
+        if (!state.assignments[key] || overwrite) state.assignments[key] = {};
+        state.roles.forEach(role => {
+          if (overwrite || !state.assignments[key][role.id]) {
+            let candidates = state.members.filter(m => m.roles.includes(role.id));
+            if (candidates.length === 0) candidates = [...state.members];
+            candidates.sort((a, b) => (counts[a.id] || 0) - (counts[b.id] || 0));
+            const chosen = candidates[0];
+            state.assignments[key][role.id] = chosen.id;
+            counts[chosen.id] = (counts[chosen.id] || 0) + 1;
+            filled++;
+          }
+        });
+      }
+
+      saveState();
+      renderSchedule();
+      renderDashboard();
+      if (activeTab === 'balance') renderBalance();
+      showToast(filled > 0 ? `שובצו ${filled} משמרות בצורה מאוזנת` : 'כל המשמרות בחודש זה כבר מלאות');
+    }
+
+    // ==============================
+    // מחולל חודש חדש
+    // ==============================
+    function openNewMonthModal() {
+      const nextM = (currentMonth + 1) % 12;
+      const nextY = currentMonth === 11 ? currentYear + 1 : currentYear;
+      document.getElementById('new-month-select').value = nextM;
+      document.getElementById('new-year-select').value = nextY;
+      document.getElementById('new-month-modal').classList.remove('hidden');
+      document.getElementById('new-month-modal').classList.add('flex');
+    }
+
+    function closeNewMonthModal() {
+      document.getElementById('new-month-modal').classList.add('hidden');
+      document.getElementById('new-month-modal').classList.remove('flex');
+    }
+
+    function createNewMonth(e) {
+      e.preventDefault();
+      const m = parseInt(document.getElementById('new-month-select').value, 10);
+      const y = parseInt(document.getElementById('new-year-select').value, 10);
+      const mode = document.getElementById('new-month-mode').value;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+      if (mode === 'blank') {
+        for (let d = 1; d <= daysInMonth; d++) {
+          state.assignments[formatDateKey(y, m, d)] = {};
+        }
+        saveState();
+        showToast(`נוצר לוח ריק עבור ${HEBREW_MONTHS[m]} ${y}`);
+      } else {
+        autoFillEmptyMonth(y, m, true);
+      }
+
+      currentYear = y;
+      currentMonth = m;
+      document.getElementById('select-month').value = m;
+      document.getElementById('select-year').value = y;
+      closeNewMonthModal();
+      switchTab('schedule');
+      renderSchedule();
+    }
+
+    // ==============================
+    // החלפות משמרת + יומן החלפות
+    // ==============================
+    function openSwapModal() {
+      const roleSel = document.getElementById('swap-role');
+      roleSel.innerHTML = state.roles.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+
+      const repSel = document.getElementById('swap-replacement-worker');
+      repSel.innerHTML = state.members.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
+
+      const defaultDate = document.getElementById('dashboard-date').value || '2027-01-01';
+      document.getElementById('swap-date-a').value = defaultDate;
+      document.getElementById('swap-date-b').value = '2027-01-02';
+      document.getElementById('swap-note').value = '';
+
+      setSwapMode('mutual');
+      updateSwapPreview();
+
+      document.getElementById('swap-modal').classList.remove('hidden');
+      document.getElementById('swap-modal').classList.add('flex');
+    }
+
+    function closeSwapModal() {
+      document.getElementById('swap-modal').classList.add('hidden');
+      document.getElementById('swap-modal').classList.remove('flex');
+    }
+
+    function setSwapMode(mode) {
+      swapMode = mode;
+      const btnM = document.getElementById('swap-mode-mutual');
+      const btnR = document.getElementById('swap-mode-replace');
+      const boxM = document.getElementById('swap-mutual-box');
+      const boxR = document.getElementById('swap-replace-box');
+
+      if (mode === 'mutual') {
+        btnM.className = 'py-2 rounded-lg transition bg-white text-slate-900 shadow-xs cursor-pointer';
+        btnR.className = 'py-2 rounded-lg transition text-slate-600 cursor-pointer';
+        boxM.classList.remove('hidden');
+        boxR.classList.add('hidden');
+      } else {
+        btnR.className = 'py-2 rounded-lg transition bg-white text-slate-900 shadow-xs cursor-pointer';
+        btnM.className = 'py-2 rounded-lg transition text-slate-600 cursor-pointer';
+        boxR.classList.remove('hidden');
+        boxM.classList.add('hidden');
+      }
+    }
+
+    function updateSwapPreview() {
+      const roleId = document.getElementById('swap-role').value;
+      const dateA = document.getElementById('swap-date-a').value;
+      const dateB = document.getElementById('swap-date-b').value;
+      const workerAId = (state.assignments[dateA] || {})[roleId];
+      const workerBId = (state.assignments[dateB] || {})[roleId];
+
+      document.getElementById('swap-worker-a-display').textContent = workerAId ? getMemberName(workerAId) : 'לא שובץ';
+      document.getElementById('swap-worker-b-display').textContent = workerBId ? getMemberName(workerBId) : 'לא שובץ';
+    }
+
+    function executeSwap(e) {
+      e.preventDefault();
+      const roleId = document.getElementById('swap-role').value;
+      const dateA = document.getElementById('swap-date-a').value;
+      const note = document.getElementById('swap-note').value.trim();
+
+      if (!state.assignments[dateA]) state.assignments[dateA] = {};
+      const workerAId = state.assignments[dateA][roleId] || '';
+
+      if (swapMode === 'mutual') {
+        const dateB = document.getElementById('swap-date-b').value;
+        if (!dateB || dateA === dateB) {
+          showToast('יש לבחור שני תאריכים שונים להחלפה הדדית', 'error');
+          return;
+        }
+        if (!state.assignments[dateB]) state.assignments[dateB] = {};
+        const workerBId = state.assignments[dateB][roleId] || '';
+
+        // ביצוע ההחלפה האטומית
+        if (workerBId) state.assignments[dateA][roleId] = workerBId;
+        else delete state.assignments[dateA][roleId];
+
+        if (workerAId) state.assignments[dateB][roleId] = workerAId;
+        else delete state.assignments[dateB][roleId];
+
+        state.swaps.unshift({
+          id: 'sw_' + Date.now(),
+          mode: 'mutual',
+          roleId,
+          dateA,
+          workerAName: getMemberName(workerAId),
+          dateB,
+          workerBName: getMemberName(workerBId),
+          note,
+          timestamp: new Date().toLocaleString('he-IL')
+        });
+      } else {
+        const newWorkerId = document.getElementById('swap-replacement-worker').value;
+        state.assignments[dateA][roleId] = newWorkerId;
+        state.swaps.unshift({
+          id: 'sw_' + Date.now(),
+          mode: 'replace',
+          roleId,
+          dateA,
+          workerAName: getMemberName(workerAId),
+          workerBName: getMemberName(newWorkerId),
+          note,
+          timestamp: new Date().toLocaleString('he-IL')
+        });
+      }
+
+      saveState();
+      closeSwapModal();
+      renderSchedule();
+      renderDashboard();
+      updateSwapsBadge();
+      if (activeTab === 'swaps') renderSwaps();
+      if (activeTab === 'balance') renderBalance();
+      showToast('החלפת המשמרת בוצעה ותועדה ביומן!');
+    }
+
+    function updateSwapsBadge() {
+      const b = document.getElementById('swaps-badge');
+      if (state.swaps.length > 0) {
+        b.textContent = state.swaps.length;
+        b.classList.remove('hidden');
+      } else {
+        b.classList.add('hidden');
+      }
+    }
+
+    function copySwapWhatsApp(id) {
+      const s = state.swaps.find(x => x.id === id);
+      if (!s) return;
+      const role = getRoleName(s.roleId);
+      let msg = '';
+      if (s.mode === 'mutual') {
+        msg =
+          `🔄 *עדכון החלפת משמרת - אגף הרווחה אור יהודה*\n` +
+          `תפקיד: ${role}\n` +
+          `📅 בתאריך ${formatDateHebrew(s.dateA)}: *${s.workerBName}* (במקום ${s.workerAName})\n` +
+          `📅 בתאריך ${formatDateHebrew(s.dateB)}: *${s.workerAName}* (במקום ${s.workerBName})` +
+          (s.note ? `\nהערה: ${s.note}` : '');
+      } else {
+        msg =
+          `🔄 *עדכון החלפת משמרת - אגף הרווחה אור יהודה*\n` +
+          `תפקיד: ${role}\n` +
+          `📅 בתאריך ${formatDateHebrew(s.dateA)}: *${s.workerBName}* תחליף/יחליף את ${s.workerAName}` +
+          (s.note ? `\nהערה: ${s.note}` : '');
+      }
+      copyText(msg, 'הודעת העדכון הועתקה! אפשר להדביק בוואטסאפ');
+    }
+
+    function renderSwaps() {
+      updateSwapsBadge();
+      const box = document.getElementById('swaps-list');
+      if (state.swaps.length === 0) {
+        box.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">עדיין לא בוצעו החלפות. לחצו על "בצע החלפה חדשה" כדי להתחיל.</div>`;
+        return;
+      }
+
+      box.innerHTML = state.swaps.map(s => `
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold bg-brand-50 text-brand-700 border border-brand-100 px-2 py-0.5 rounded-md">${escapeHtml(getRoleName(s.roleId))}</span>
+              <span class="text-xs text-slate-400">${escapeHtml(s.timestamp)}</span>
+            </div>
+            ${s.mode === 'mutual' ? `
+              <div class="text-sm text-slate-800">
+                <strong>${escapeHtml(s.workerAName)}</strong> (${formatDateHebrew(s.dateA)}) ⇄ <strong>${escapeHtml(s.workerBName)}</strong> (${formatDateHebrew(s.dateB)})
+              </div>
+            ` : `
+              <div class="text-sm text-slate-800">
+                בתאריך <strong>${formatDateHebrew(s.dateA)}</strong>: <strong>${escapeHtml(s.workerBName)}</strong> במקום ${escapeHtml(s.workerAName)}
+              </div>
+            `}
+            ${s.note ? `<div class="text-xs text-slate-600">הערה: ${escapeHtml(s.note)}</div>` : ''}
+          </div>
+          <button onclick="copySwapWhatsApp('${s.id}')" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+            📋 העתק הודעת וואטסאפ לצוות
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ==============================
+    // מאזן ועומסים
+    // ==============================
+    function renderBalance() {
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      document.getElementById('balance-subtitle').textContent = `חודש ${HEBREW_MONTHS[currentMonth]} ${currentYear} (${daysInMonth} ימים)`;
+
+      const stats = {};
+      state.members.forEach(m => { stats[m.id] = { total: 0, weekends: 0, byRole: {} }; });
+
+      let totalAssigned = 0;
+      let totalWeekends = 0;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(currentYear, currentMonth, d);
+        const dow = new Date(currentYear, currentMonth, d).getDay();
+        const isW = dow === 5 || dow === 6;
+        const dayAssign = state.assignments[key] || {};
+
+        state.roles.forEach(r => {
+          const mid = dayAssign[r.id];
+          if (mid && stats[mid]) {
+            stats[mid].total++;
+            totalAssigned++;
+            if (isW) { stats[mid].weekends++; totalWeekends++; }
+            stats[mid].byRole[r.id] = (stats[mid].byRole[r.id] || 0) + 1;
+          }
+        });
+      }
+
+      const maxT = Math.max(1, ...Object.values(stats).map(s => s.total));
+      const activeWorkers = Object.values(stats).filter(s => s.total > 0).length;
+
+      document.getElementById('balance-summary-cards').innerHTML = `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs text-slate-500 font-medium">סה"כ משמרות מאוישות</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${totalAssigned}</div>
+          <div class="text-xs text-slate-400">מתוך ${daysInMonth * state.roles.length}</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <div class="text-xs text-amber-800 font-medium">משמרות סוף שבוע (ו'-ש')</div>
+          <div class="text-2xl font-extrabold text-amber-900 mt-1">${totalWeekends}</div>
+        </div>
+        <div class="bg-brand-50 border border-brand-200 rounded-xl p-4">
+          <div class="text-xs text-brand-800 font-medium">כוננים פעילים החודש</div>
+          <div class="text-2xl font-extrabold text-brand-900 mt-1">${activeWorkers}</div>
+        </div>
+      `;
+
+      const sorted = [...state.members].sort((a, b) => stats[b.id].total - stats[a.id].total);
+      document.getElementById('balance-tbody').innerHTML = sorted.map(m => {
+        const s = stats[m.id];
+        const pct = Math.round((s.total / maxT) * 100);
+        const badges = Object.entries(s.byRole).map(([rId, c]) =>
+          `<span class="inline-block bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded ml-1 mb-1">${escapeHtml(getRoleName(rId))}: <b>${c}</b></span>`
+        ).join('') || '<span class="text-xs text-slate-400">ללא שיבוצים</span>';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(m.name)}</td>
+            <td class="py-3 px-4 font-bold text-brand-800">${s.total}</td>
+            <td class="py-3 px-4 font-bold ${s.weekends > 0 ? 'text-amber-800' : 'text-slate-400'}">${s.weekends}</td>
+            <td class="py-3 px-4">${badges}</td>
+            <td class="py-3 px-4">
+              <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                <div class="h-2.5 rounded-full bg-gradient-to-l from-brand-600 to-tealaccent-500" style="width:${pct}%"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==============================
+    // ספר טלפונים וניהול צוות
+    // ==============================
+    function renderTeam() {
+      const q = (document.getElementById('team-search').value || '').trim().toLowerCase();
+      const filtered = state.members.filter(m =>
+        m.name.toLowerCase().includes(q) || (m.phone || '').includes(q)
+      );
+
+      document.getElementById('team-grid').innerHTML = filtered.map(m => {
+        const hasPhone = Boolean(m.phone && m.phone.trim());
+        const roleTags = m.roles.map(rid => `<span class="text-[11px] bg-brand-50 text-brand-700 border border-brand-100 px-2 py-0.5 rounded font-medium">${escapeHtml(getRoleName(rid))}</span>`).join('');
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                    ${escapeHtml(m.name)}
+                    ${m.escort ? '<span class="text-[10px] bg-tealaccent-100 text-tealaccent-800 px-1.5 py-0.5 rounded-full font-bold">מלווה</span>' : ''}
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5" dir="ltr" style="text-align:right">
+                    ${hasPhone ? escapeHtml(m.phone) : 'ללא מספר מוגדר'}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="openMemberModal('${m.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 text-xs cursor-pointer" title="עריכה">✏️</button>
+                  <button onclick="deleteMember('${m.id}')" class="p-1.5 rounded-lg hover:bg-rose-100 text-xs cursor-pointer" title="מחיקה">🗑️</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1 mt-2.5">${roleTags}</div>
+            </div>
+            ${hasPhone ? `
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-200/70">
+                <a href="tel:${cleanTel(m.phone)}" class="flex-1 text-center py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-brand-50 text-brand-700 text-xs font-bold transition">📞 חיוג</a>
+                <a href="https://wa.me/${cleanWA(m.phone)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50 text-emerald-700 text-xs font-bold transition">💬 וואטסאפ</a>
+              </div>
+            ` : `
+              <button onclick="openMemberModal('${m.id}')" class="w-full py-1.5 rounded-lg bg-white border border-dashed border-slate-300 text-slate-600 text-xs font-semibold hover:bg-slate-100 transition cursor-pointer">
+                + הוסף מספר טלפון
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMemberModal(id = null) {
+      const m = id ? getMemberById(id) : null;
+      document.getElementById('member-modal-title').textContent = m ? 'עריכת פרטי כונן' : 'הוספת כונן חדש';
+      document.getElementById('member-id').value = m ? m.id : '';
+      document.getElementById('member-name').value = m ? m.name : '';
+      document.getElementById('member-phone').value = m ? m.phone : '';
+      document.getElementById('member-escort').checked = m ? Boolean(m.escort) : false;
+
+      document.getElementById('member-roles-box').innerHTML = state.roles.map(r => `
+        <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+          <input type="checkbox" name="mrole" value="${r.id}" ${m && m.roles.includes(r.id) ? 'checked' : ''} class="w-4 h-4 rounded text-brand-600" />
+          <span>${escapeHtml(r.name)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('member-modal').classList.remove('hidden');
+      document.getElementById('member-modal').classList.add('flex');
+    }
+
+    function closeMemberModal() {
+      document.getElementById('member-modal').classList.add('hidden');
+      document.getElementById('member-modal').classList.remove('flex');
+    }
+
+    function saveMember(e) {
+      e.preventDefault();
+      const id = document.getElementById('member-id').value;
+      const name = document.getElementById('member-name').value.trim();
+      const phone = document.getElementById('member-phone').value.trim();
+      const escort = document.getElementById('member-escort').checked;
+      const roles = [...document.querySelectorAll('input[name="mrole"]:checked')].map(el => el.value);
+
+      if (!name) return;
+      if (id) {
+        const idx = state.members.findIndex(x => x.id === id);
+        if (idx !== -1) state.members[idx] = { id, name, phone, roles, escort };
+        showToast('פרטי הכונן עודכנו');
+      } else {
+        state.members.push({ id: 'm_' + Date.now(), name, phone, roles, escort });
+        showToast('כונן חדש נוסף');
+      }
+
+      saveState();
+      closeMemberModal();
+      renderTeam();
+      renderSchedule();
+      renderDashboard();
+    }
+
+    function deleteMember(id) {
+      const m = getMemberById(id);
+      if (!m) return;
+      state.members = state.members.filter(x => x.id !== id);
+      Object.keys(state.assignments).forEach(dk => {
+        Object.keys(state.assignments[dk]).forEach(rk => {
+          if (state.assignments[dk][rk] === id) delete state.assignments[dk][rk];
+        });
+      });
+      saveState();
+      renderTeam();
+      renderSchedule();
+      renderDashboard();
+      showToast(`${m.name} הוסר/ה מהמערכת`, 'info');
+    }
+
+    // ==============================
+    // ייצוא CSV לאקסל + JSON
+    // ==============================
+    function exportCSV() {
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const headers = ['תאריך', 'יום', 'כונן כוללני', 'כונן מייעץ חוק נוער', 'ר"צ מייעץ כוללני'];
+      const rows = [headers.join(',')];
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(currentYear, currentMonth, d);
+        const dow = HEBREW_DAYS[new Date(currentYear, currentMonth, d).getDay()];
+        const a = state.assignments[key] || {};
+        rows.push([
+          `${d}/${currentMonth + 1}/${currentYear}`,
+          `יום ${dow}`,
+          `"${getMemberName(a.general)}"`,
+          `"${getMemberName(a.youth_law)}"`,
+          `"${getMemberName(a.team_lead)}"`
+        ].join(','));
+      }
+
+      const bom = '\uFEFF';
+      const blob = new Blob([bom + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `כוננות-אור-יהודה-${HEBREW_MONTHS[currentMonth]}-${currentYear}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('קובץ CSV לאקסל הורד בהצלחה');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `or-yehuda-oncall-backup-${currentYear}-${currentMonth + 1}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('גיבוי JSON הורד בהצלחה');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.roles) || !Array.isArray(parsed.members)) throw new Error();
+          state = { ...parsed, swaps: parsed.swaps || [] };
+          saveState();
+          renderDashboard();
+          renderSchedule();
+          updateSwapsBadge();
+          if (activeTab === 'swaps') renderSwaps();
+          if (activeTab === 'balance') renderBalance();
+          if (activeTab === 'team') renderTeam();
+          showToast('הנתונים יובאו בהצלחה');
+        } catch (err) {
+          showToast('שגיאה בקובץ ה-JSON', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==============================
+    // אתחול
+    // ==============================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initMonthYearSelectors();
+      document.getElementById('dashboard-date').value = '2027-01-01';
+      renderDashboard();
+      renderSchedule();
+      updateSwapsBadge();
+      switchTab('schedule');
+    });
+  </script>
+</body>
+</html>
